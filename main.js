@@ -195,7 +195,7 @@
     trackEvent('section_navigation_click', {
       section_name: sectionName,
       item_name: itemName,
-      source: source,
+      nav_origin: source,
       action: 'navegacao_secao'
     });
   }
