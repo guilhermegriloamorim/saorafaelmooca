@@ -19,6 +19,14 @@
   const btnOpenPolicyBanner = document.getElementById('btnOpenPolicyBanner');
   const policyModal = document.getElementById('policyModal');
   const btnClosePolicy = document.getElementById('btnClosePolicy');
+  // Conteúdo temporário (ex.: Novena de Natal) sai do ar sozinho no dia seguinte à data de data-exibir-ate.
+  document.querySelectorAll('[data-exibir-ate]').forEach(function (element) {
+    const fim = new Date(element.getAttribute('data-exibir-ate') + 'T23:59:59');
+    if (!isNaN(fim.getTime()) && new Date() > fim) {
+      element.remove();
+    }
+  });
+
   const pageSections = Array.from(document.querySelectorAll('main section[id]'));
   const avisosGrid = document.getElementById('avisosGrid');
   const avisosFallback = document.getElementById('avisosFallback');
