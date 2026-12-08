@@ -361,6 +361,50 @@ body {
   box-shadow: 0 8px 18px rgba(178, 131, 48, 0.28);
 }
 
+/* Botão de destaque temporário (ex.: Novena de Natal) no menu e no hero. */
+.btn-destaque,
+.hero-actions .btn-destaque {
+  background: linear-gradient(180deg, var(--color-gold-light) 0%, var(--color-gold-accent) 100%);
+  color: #20180d;
+  font-weight: 700;
+  border: 1px solid var(--color-bg-halo);
+  white-space: nowrap;
+  animation: destaque-brilho 2.4s ease-in-out infinite;
+}
+
+.hero-actions .btn-destaque {
+  flex-basis: 100%;
+  max-width: 420px;
+  min-height: 52px;
+  font-size: 1.05rem;
+  margin: 0 auto 6px;
+}
+
+.btn-destaque:hover,
+.btn-destaque:focus-visible,
+.hero-actions .btn-destaque:hover,
+.hero-actions .btn-destaque:focus-visible {
+  background: var(--color-bg-halo);
+  color: #20180d;
+}
+
+@keyframes destaque-brilho {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(214, 168, 88, 0.55);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(214, 168, 88, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-destaque {
+    animation: none;
+  }
+}
+
 .btn-hero-link {
   min-height: 36px;
   padding: 8px 14px;
