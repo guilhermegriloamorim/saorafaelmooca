@@ -71,19 +71,20 @@
     gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
     document.head.appendChild(gaScript);
 
-    // Consent Mode v2: somente análise é liberada; sinais de anúncios ficam sempre negados.
+    // Consent Mode v2: com o aceite, libera análise, Google Signals (gênero e faixa etária agregados)
+    // e personalização de anúncios.
     window.gtag('consent', 'default', {
       analytics_storage: 'granted',
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied'
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted'
     });
     window.gtag('js', new Date());
     // O page_view inicial é enviado automaticamente pelo config.
     window.gtag('config', GA_MEASUREMENT_ID, {
       content_group: 'site',
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false
+      allow_google_signals: true,
+      allow_ad_personalization_signals: true
     });
 
     gtagReady = true;
@@ -248,7 +249,7 @@
 
     if (gtagReady) {
       // Reativação na mesma visita: o config já foi enviado, basta liberar o consentimento.
-      window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      window.gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
     } else {
       initGoogleAnalyticsIfNeeded();
     }
@@ -261,7 +262,7 @@
     queuedEvents.length = 0;
 
     if (gtagReady && typeof window.gtag === 'function') {
-      window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      window.gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     }
 
     window[GA_DISABLE_FLAG] = true;
@@ -565,6 +566,18 @@
     }
 
     trackSectionItemClick(clickable, label);
+  });
+
+  // Interesse em sacramentos: abrir/fechar um item indica intenção (lead) de Batismo, Crisma etc.
+  document.querySelectorAll('details.accordion-item > summary').forEach(function (summary) {
+    summary.addEventListener('click', function () {
+      const details = summary.parentElement;
+      trackEvent('sacramento_interest', {
+        sacramento: summary.textContent.trim(),
+        section_name: resolveSectionNameFromElement(summary),
+        state: details && details.open ? 'fechado' : 'aberto'
+      });
+    });
   });
 
   if (btnCookieAccept) {
