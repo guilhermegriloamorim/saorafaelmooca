@@ -1465,3 +1465,32 @@ body {
   justify-content: center;
   margin-top: 28px;
 }
+
+/* Aviso em destaque (comunicados novos e importantes) */
+.aviso-destaque {
+  background: var(--color-bg-halo);
+  color: var(--color-primary-green);
+  border: 2px solid var(--color-gold-accent);
+  border-left-width: 8px;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 0 0 24px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.aviso-destaque p {
+  margin: 0;
+}
+
+.aviso-destaque .aviso-destaque-tag {
+  display: inline-block;
+  background: var(--color-gold-accent);
+  color: var(--color-white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-bottom: 8px;
+}
