@@ -73,7 +73,7 @@
 
     // Consent Mode v2: com o aceite, libera análise, Google Signals (gênero e faixa etária agregados)
     // e personalização de anúncios.
-    window.gtag('consent', 'default', {
+    window.gtag('consent', 'update', {
       analytics_storage: 'granted',
       ad_storage: 'granted',
       ad_user_data: 'granted',
