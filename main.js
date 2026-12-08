@@ -82,7 +82,7 @@
     window.gtag('js', new Date());
     // O page_view inicial é enviado automaticamente pelo config.
     window.gtag('config', GA_MEASUREMENT_ID, {
-      content_group: 'site',
+      content_group: (document.body && document.body.getAttribute('data-content-group')) || 'inicio',
       allow_google_signals: true,
       allow_ad_personalization_signals: true
     });

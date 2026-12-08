@@ -1425,3 +1425,43 @@ body {
     }
   }
 }
+
+/* Páginas internas (história, barnabitas, padroeiro, sacramentos, privacidade) */
+.page-content {
+  max-width: 880px;
+}
+
+.page-card {
+  margin-bottom: 24px;
+}
+
+.page-card h2 {
+  font-family: var(--font-heading-sub);
+  color: var(--color-gold-strong);
+  font-size: 1.35rem;
+  margin: 0 0 12px;
+}
+
+.page-card p + p {
+  margin-top: 12px;
+}
+
+.breadcrumb {
+  font-size: 0.9rem;
+  margin: 0 0 8px;
+}
+
+.breadcrumb a,
+.page-card a,
+.policy-modal-content a {
+  color: var(--color-gold-deep);
+  font-weight: 600;
+}
+
+.page-back {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 28px;
+}
